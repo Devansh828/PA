@@ -1,17 +1,18 @@
 class Solution {
 
-    private void help(int[] candidates,int target,int start,List<Integer> help, List<List<Integer>> ans){
-        if(target<0) return;
+    private void help(int[] candidates,int target,int index,List<Integer> help, List<List<Integer>> ans){
         if(target==0){
             ans.add(new ArrayList<>(help));
             return;
         }
+        if(index==candidates.length || target<0) return;
 
-        for(int i=start;i<candidates.length;i++){
-            help.add(candidates[i]);
-            help(candidates,target-candidates[i],i,help,ans);
+        // for(int i=start;i<candidates.length;i++){
+            help.add(candidates[index]);
+            help(candidates,target-candidates[index],index,help,ans);
             help.removeLast();
-        }
+        // }
+        help(candidates,target,index+1,help,ans);
     }
 
     public List<List<Integer>> combinationSum(int[] candidates, int target) {
