@@ -1,20 +1,17 @@
 class MyStack {
 
     Queue<Integer> q1;
-    Queue<Integer> q2;
 
     public MyStack() {
         q1=new ArrayDeque<>();
-        q2=new ArrayDeque<>();
+
     }
     
     public void push(int x) {
-        q2.offer(x);
-        while(!q1.isEmpty()){
-            q2.offer(q1.poll());
-        }
-        while(!q2.isEmpty()){
-            q1.offer(q2.poll());
+        int size=q1.size();
+        q1.offer(x);
+        for(int i=0;i<size;i++){
+            q1.offer(q1.poll());
         }
     }
     
